@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Netflix Çakması</title>
+
+<style>
+body {
+    background: black;
+    color: white;
+    font-family: Arial;
+}
+
+h1 {
+    color: red;
+    margin-left: 20px;
+}
+
+.kategori {
+    margin: 20px;
+}
+
+.kart {
+    display: inline-block;
+    width: 150px;
+    height: 200px;
+    margin: 5px;
+    overflow: hidden;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.kart img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.kart:hover {
+    transform: scale(1.1);
+}
+
+
+</style>
+</head>
+
+<body>
+
+<h1>BERKAY BEYİN NETFLIXI</h1>
+
+<div id="icerik"></div>
+
+<script>
+
+
+let kategoriler = ["Aksiyon", "Gerilim", "Korku"];
+
+let filmler = {
+    "Aksiyon": ["ak1.jpg", "ak2.jpg", "ak3.jpg"],
+    "Gerilim": ["ger1.jpg", "ger2.jpg", "ger3.jpg"],
+    "Korku": ["k1.jpg", "k2.jpg", "k3.jpg"]
+};
+
+let container = document.getElementById("icerik");
+
+
+for (let i = 0; i < kategoriler.length; i++) {
+
+    let kategoriAdi = kategoriler[i];
+
+    let divKategori = document.createElement("div");
+    divKategori.className = "kategori";
+
+    let baslik = document.createElement("h2");
+    baslik.innerText = kategoriAdi;
+
+    divKategori.appendChild(baslik);
+
+    let kategoriFilmleri = filmler[kategoriAdi];
+
+    
+    if (!kategoriFilmleri) continue;
+
+    
+    for (let j = 0; j < kategoriFilmleri.length; j++) {
+
+        let kart = document.createElement("div");
+        kart.className = "kart";
+
+        let img = document.createElement("img");
+        img.src = kategoriFilmleri[j];
+
+        kart.appendChild(img);
+        divKategori.appendChild(kart);
+    }
+
+    container.appendChild(divKategori);
+}
+</script>
+
+</body>
+</html>

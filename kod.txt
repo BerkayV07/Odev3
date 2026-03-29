@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Sepet Uygulaması</title>
+</head>
+<body>
+
+<script>
+let urunSayisi = Number(prompt("Kaç farklı ürün gireceksiniz?"));
+let sepetToplami = 0;
+
+for (let i = 1; i <= urunSayisi; i++) {
+
+    let urunAdi = prompt(i + ". ürün adı:");
+    let fiyat = Number(prompt("Ürün fiyatı:"));
+    let adet = Number(prompt("Ürün adedi:"));
+
+    if (fiyat < 0 || adet < 1 || isNaN(fiyat) || isNaN(adet)) {
+        alert("Hatalı giriş yaptınız!");
+        i--;
+        continue;
+    }
+
+    let urunToplam = fiyat * adet;
+    sepetToplami += urunToplam;
+
+    document.write("<p>Fiyatı " + fiyat + " TL olan " + urunAdi + "'dan " + adet + " adet alındı.</p>");
+    document.write("<p>Toplam bedel: " + urunToplam + " TL</p><hr>");
+}
+
+
+let indirimOrani = 0;
+
+if (sepetToplami >= 1000) {
+    indirimOrani = 0.10;
+} else if (sepetToplami >= 500) {
+    indirimOrani = 0.05;
+}
+
+let indirimliToplam = sepetToplami - (sepetToplami * indirimOrani);
+
+document.write("<h3>Sepet Toplamı: " + sepetToplami + " TL</h3>");
+document.write("<h3>İndirimli Toplam: " + indirimliToplam + " TL</h3>");
+</script>
+
+</body>
+</html>
